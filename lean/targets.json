@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "2698bed04488cad273e44a8e9e873ec108611d0e3cb650ec1a441a27a01fa327",
-      "source": {
-        "revision": "d64ab35cd78407e227e61d864ca42e3e680523b4",
-        "path": "README.md",
-        "sha256": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d",
-        "authors": [
-          "Manting Guo",
-          "Peiru Kuang",
-          "Yan Wang"
-        ],
-        "locator": "p. 7, Lemma 2.3",
-        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition."
-      },
       "reading": {
         "en": {
           "statement": "For positive integers $k,r$, take $D\\subseteq\\{1,\\ldots,k\\}$ and a nonempty family $A$ of partitions in dimension $k$ allowing $D\\cup\\{0\\}$. Let $a(S)$ count members with singleton set exactly $S$ and $K$ count the positive values with their indices. Then $f_{D\\cup\\{r\\}}(k+r)\\ge\\sum_S a(S)^{2^r}\\ge |A|^{2^r}/K^{2^r-1}$.",
@@ -37,7 +23,45 @@
           "title": "通过平行层提升立方体划分",
           "value": "对齐的单点集可跨层填充。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "An empty singleton set is an admissible index.",
+        "correspondence": {
+          "conclusion": "For positive integers $k,r$, take $D\\subseteq\\{1,\\ldots,k\\}$ and a nonempty family $A$ of partitions in dimension $k$ allowing $D\\cup\\{0\\}$. Let $a(S)$ count members with singleton set exactly $S$ and $K$ count the positive values with their indices. Then $f_{D\\cup\\{r\\}}(k+r)\\ge\\sum_S a(S)^{2^r}\\ge |A|^{2^r}/K^{2^r-1}$.",
+          "correspondence": "The fiber count groups partitions by exactly their singleton set. The denominator counts nonempty fibers.",
+          "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "reviewer": "site-review-SUPtkuP0wwnBl28_P5-QT7yD9HUqMc8obUgLUjFicB0",
+          "scope": "p. 7, Lemma 2.3",
+          "source_statement": "Lemma 2.3 . Let k,r be positive integers and \\mathcal{D}\\subseteq[k] . Let \\mathcal{A}\\subseteq\\mathcal{P}_{\\{0\\}\\cup\\mathcal{D}}(k) be a nonempty family of subcube partitions of Q_{k} . For each S\\subseteq V(Q_{k}) , let a(S) be the number of partitions in \\mathcal{A} whose singleton parts are exactly \\{\\{v\\}:v\\in S\\} , and let K=|\\{S:a(S)>0\\}| . Then f_{\\mathcal{D}\\cup\\{r\\}}(k+r)\\geq\\sum_{S}a(S)^{2^{r}}\\geq\\frac{|\\mathcal{A}|^{2^{r}}}{K^{2^{r}-1}}. (2.2)"
+        },
+        "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+        "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+        "evidence": {
+          "audit_sha256": "1090a3a8bf826924aba1171cb79fdc0ec242019d8bc5b1fcf60aa77a9c834450",
+          "owner_pull_request": 1,
+          "proposal_sha256": "245ddcd738c63632efd29f5441454d63f74895a24899bf81ef691dc059b01c1f"
+        },
+        "nonvacuity": "The family consisting of the singleton partition is admissible.",
+        "preparer": "site-publication-d64ab35cd78407e227e61d864ca42e3e680523b4",
+        "reviewer": "site-review-SUPtkuP0wwnBl28_P5-QT7yD9HUqMc8obUgLUjFicB0",
+        "source_sha256": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d",
+        "target_digest": "2698bed04488cad273e44a8e9e873ec108611d0e3cb650ec1a441a27a01fa327"
+      },
+      "source": {
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 7, Lemma 2.3",
+        "path": "README.md",
+        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+        "revision": "d64ab35cd78407e227e61d864ca42e3e680523b4",
+        "sha256": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d"
+      },
+      "state": "ready",
+      "target_digest": "2698bed04488cad273e44a8e9e873ec108611d0e3cb650ec1a441a27a01fa327"
     }
   }
 }
