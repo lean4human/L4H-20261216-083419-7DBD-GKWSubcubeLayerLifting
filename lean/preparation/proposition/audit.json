@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty singleton set is one of the groups.",
+      "clause": "subcube-8",
+      "conclusion": "Both printed inequalities are asserted together.",
+      "definitions": "The group of a set consists of members with exactly this singleton set.",
+      "dependencies": "Uses sums over the finite set of all vertex sets.",
+      "hypotheses": "The family is not empty and allows singletons and the given dimensions.",
+      "nonvacuity": "The partition into singletons alone forms an admissible family.",
+      "quantifiers": "All positive dimensions, sets of dimensions and families are covered.",
+      "scope_and_credit": "The credit to Guo, Kuang and Wang matches the edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "245ddcd738c63632efd29f5441454d63f74895a24899bf81ef691dc059b01c1f",
+  "repository": "lean4human/L4H-20261216-083419-7DBD-GKWSubcubeLayerLifting",
+  "reviewer_operation": "site-review-SUPtkuP0wwnBl28_P5-QT7yD9HUqMc8obUgLUjFicB0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The lemma has two inequalities for a nonempty family of partitions of a smaller cube. The target groups the family by the exact set of singletons, sums the powers of the group sizes, and states both the lower bound for the larger cube and the power mean bound with the number of nonempty groups.",
+  "source_digest": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d",
+  "target_id": "proposition"
+}

@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma 2.3 . Let k,r be positive integers and \\mathcal{D}\\subseteq[k] . Let \\mathcal{A}\\subseteq\\mathcal{P}_{\\{0\\}\\cup\\mathcal{D}}(k) be a nonempty family of subcube partitions of Q_{k} . For each S\\subseteq V(Q_{k}) , let a(S) be the number of partitions in \\mathcal{A} whose singleton parts are exactly \\{\\{v\\}:v\\in S\\} , and let K=|\\{S:a(S)>0\\}| . Then f_{\\mathcal{D}\\cup\\{r\\}}(k+r)\\geq\\sum_{S}a(S)^{2^{r}}\\geq\\frac{|\\mathcal{A}|^{2^{r}}}{K^{2^{r}-1}}. (2.2)",
+      "id": "subcube-8",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k r : ℕ, 0 < k → 0 < r → ∀ D : Set ℕ, D ⊆ Set.Icc 1 k →\n    ∀ A : Set (Set (Set (GKWPoint 2 k))), A.Nonempty →\n    A ⊆ gkwPartitions 2 k (insert 0 D) Set.univ →\n    let a := fun S : Set (GKWPoint 2 k) =>\n      ({P ∈ A | {v | {v} ∈ P} = S}.ncard : ℝ)\n    let K := ({S | 0 < a S}.ncard : ℝ)\n    let B := ∑ S : Set (GKWPoint 2 k), a S ^ (2^r : ℕ)\n    gkwF 2 (k+r) (insert r D) ≥ B ∧\n      B ≥ (A.ncard : ℝ) ^ (2^r : ℕ) / K ^ (2^r - 1 : ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d64ab35cd78407e227e61d864ca42e3e680523b4",
+  "reading": {
+    "en": {
+      "contribution": "Lifting cube partitions through parallel layers.",
+      "credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+      "motivation": "Aligned singleton sets can be filled across layers.",
+      "statement": "For positive integers $k,r$, take $D\\subseteq\\{1,\\ldots,k\\}$ and a nonempty family $A$ of partitions in dimension $k$ allowing $D\\cup\\{0\\}$. Let $a(S)$ count members with singleton set exactly $S$ and $K$ count the positive values with their indices. Then $f_{D\\cup\\{r\\}}(k+r)\\ge\\sum_S a(S)^{2^r}\\ge |A|^{2^r}/K^{2^r-1}$.",
+      "title": "Lifting cube partitions through parallel layers"
+    },
+    "zh": {
+      "contribution": "通过平行层提升立方体划分。",
+      "credit": "Guo、Kuang 和 Wang 在原文中给出了证明。",
+      "motivation": "对齐的单点集可跨层填充。",
+      "statement": "对正整数 $k,r$，取 $D\\subseteq\\{1,\\ldots,k\\}$ 及非空划分族 $A$，其成员在 $k$ 维中允许维数 $D\\cup\\{0\\}$。令 $a(S)$ 计数单点集恰为 $S$ 的成员，$K$ 为使其为正的集合数。则 $f_{D\\cup\\{r\\}}(k+r)\\ge\\sum_S a(S)^{2^r}\\ge |A|^{2^r}/K^{2^r-1}$。",
+      "title": "通过平行层提升立方体划分"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083419-7DBD-GKWSubcubeLayerLifting",
+  "review_scope": {
+    "boundary_cases": "An empty singleton set is an admissible index.",
+    "correspondence": {
+      "conclusion": "For positive integers $k,r$, take $D\\subseteq\\{1,\\ldots,k\\}$ and a nonempty family $A$ of partitions in dimension $k$ allowing $D\\cup\\{0\\}$. Let $a(S)$ count members with singleton set exactly $S$ and $K$ count the positive values with their indices. Then $f_{D\\cup\\{r\\}}(k+r)\\ge\\sum_S a(S)^{2^r}\\ge |A|^{2^r}/K^{2^r-1}$.",
+      "correspondence": "The fiber count groups partitions by exactly their singleton set. The denominator counts nonempty fibers.",
+      "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "reviewer": "site-review-SUPtkuP0wwnBl28_P5-QT7yD9HUqMc8obUgLUjFicB0",
+      "scope": "p. 7, Lemma 2.3",
+      "source_statement": "Lemma 2.3 . Let k,r be positive integers and \\mathcal{D}\\subseteq[k] . Let \\mathcal{A}\\subseteq\\mathcal{P}_{\\{0\\}\\cup\\mathcal{D}}(k) be a nonempty family of subcube partitions of Q_{k} . For each S\\subseteq V(Q_{k}) , let a(S) be the number of partitions in \\mathcal{A} whose singleton parts are exactly \\{\\{v\\}:v\\in S\\} , and let K=|\\{S:a(S)>0\\}| . Then f_{\\mathcal{D}\\cup\\{r\\}}(k+r)\\geq\\sum_{S}a(S)^{2^{r}}\\geq\\frac{|\\mathcal{A}|^{2^{r}}}{K^{2^{r}-1}}. (2.2)"
+    },
+    "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+    "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+    "nonvacuity": "The family consisting of the singleton partition is admissible.",
+    "preparer": "site-publication-d64ab35cd78407e227e61d864ca42e3e680523b4",
+    "reviewer": "site-review-SUPtkuP0wwnBl28_P5-QT7yD9HUqMc8obUgLUjFicB0",
+    "source_sha256": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d",
+    "target_digest": "2698bed04488cad273e44a8e9e873ec108611d0e3cb650ec1a441a27a01fa327"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manting Guo",
+      "Peiru Kuang",
+      "Yan Wang"
+    ],
+    "locator": "p. 7, Lemma 2.3",
+    "path": "README.md",
+    "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+    "revision": "d64ab35cd78407e227e61d864ca42e3e680523b4",
+    "sha256": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d"
+  },
+  "source_digest": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d",
+  "sources": {
+    "README.md": {
+      "sha256": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\nabbrev GKWPoint (q d : ℕ) := Fin d → Fin q\n\ndef gkwCube {q d : ℕ} (B : Set (GKWPoint q d)) (r : ℕ) : Prop :=\n  ∃ (S : Finset (Fin d)) (a : GKWPoint q d),\n    S.card = r ∧ B = {x | ∀ i, i ∉ S → x i = a i}\n\ndef gkwPartitions (q d : ℕ) (D : Set ℕ) (A : Set (GKWPoint q d)) :=\n  {P : Set (Set (GKWPoint q d)) |\n    (∀ B ∈ P, ∃ r ∈ D, gkwCube B r) ∧\n    P.Pairwise Disjoint ∧ ⋃₀ P = A}\n\nnoncomputable def gkwF (q d : ℕ) (D : Set ℕ) : ℝ :=\n  (gkwPartitions q d D Set.univ).ncard\n\nnoncomputable def gkwN (d : ℕ) : ℝ := (2 : ℝ)^(d-1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k r : ℕ, 0 < k → 0 < r → ∀ D : Set ℕ, D ⊆ Set.Icc 1 k →\n    ∀ A : Set (Set (Set (GKWPoint 2 k))), A.Nonempty →\n    A ⊆ gkwPartitions 2 k (insert 0 D) Set.univ →\n    let a := fun S : Set (GKWPoint 2 k) =>\n      ({P ∈ A | {v | {v} ∈ P} = S}.ncard : ℝ)\n    let K := ({S | 0 < a S}.ncard : ℝ)\n    let B := ∑ S : Set (GKWPoint 2 k), a S ^ (2^r : ℕ)\n    gkwF 2 (k+r) (insert r D) ≥ B ∧\n      B ≥ (A.ncard : ℝ) ^ (2^r : ℕ) / K ^ (2^r - 1 : ℕ)\n",
+    "state": "preparing",
+    "target_digest": "2698bed04488cad273e44a8e9e873ec108611d0e3cb650ec1a441a27a01fa327"
+  },
+  "target_id": "proposition"
+}
