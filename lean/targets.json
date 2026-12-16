@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-083419-7DBD-GKWSubcubeLayerLifting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "2698bed04488cad273e44a8e9e873ec108611d0e3cb650ec1a441a27a01fa327",
+      "source": {
+        "revision": "d64ab35cd78407e227e61d864ca42e3e680523b4",
+        "path": "README.md",
+        "sha256": "45567994dd6286e15ebbd1870a57125e109fb85b1bf92292883e9452824d361d",
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 7, Lemma 2.3",
+        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For positive integers $k,r$, take $D\\subseteq\\{1,\\ldots,k\\}$ and a nonempty family $A$ of partitions in dimension $k$ allowing $D\\cup\\{0\\}$. Let $a(S)$ count members with singleton set exactly $S$ and $K$ count the positive values with their indices. Then $f_{D\\cup\\{r\\}}(k+r)\\ge\\sum_S a(S)^{2^r}\\ge |A|^{2^r}/K^{2^r-1}$.",
+          "title": "Lifting cube partitions through parallel layers",
+          "value": "Aligned singleton sets can be filled across layers."
+        },
+        "zh": {
+          "statement": "对正整数 $k,r$，取 $D\\subseteq\\{1,\\ldots,k\\}$ 及非空划分族 $A$，其成员在 $k$ 维中允许维数 $D\\cup\\{0\\}$。令 $a(S)$ 计数单点集恰为 $S$ 的成员，$K$ 为使其为正的集合数。则 $f_{D\\cup\\{r\\}}(k+r)\\ge\\sum_S a(S)^{2^r}\\ge |A|^{2^r}/K^{2^r-1}$。",
+          "title": "通过平行层提升立方体划分",
+          "value": "对齐的单点集可跨层填充。"
+        }
+      }
+    }
+  }
 }
